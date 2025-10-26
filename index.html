@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUDREY COIFFURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #ff1493;
+            color: white;
+        }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #ff1493;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            font-size: 1.2em;
+        }
+        li {
+            margin: 12px 0;
+        }
+        .prix {
+            color: #ff1493;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, select, textarea, button {
+            padding: 12px;
+            font-size: 1em;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #ff69b4;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #ff1493;
+            color: white;
+        }
+        iframe.map {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 15px;
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5em; }
+            section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AUDREY COIFFURE</h1>
+    <p>Bienvenue chez Audrey Coiffure !</p>
+    <p>Nous sommes ravis de vous accueillir et nous engageons à vous offrir la meilleure expérience possible.</p>
+    <p>Disponible tous les jours de 8h à 21h</p>
+    <p>Possibilité de venir à domicile ou dans les villes proches</p>
+</header>
+
+<section>
+    <h2>Nos Tarifs</h2>
+    <ul>
+        <li>Coiffure femmes : <span class="prix">40€</span></li>
+        <li>Coiffure hommes : <span class="prix">25€</span></li>
+        <li>Marley Twist : <span class="prix">35€</span></li>
+        <li>Locks : <span class="prix">40€</span></li>
+    </ul>
+</section>
+
+<section>
+    <h2>Prendre Rendez-vous</h2>
+    <p>Veuillez prendre rendez-vous au moins 2 jours à l'avance.</p>
+    <form id="rendezvousForm">
+        <input type="text" name="name" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre email" required>
+        <input type="tel" name="phone" placeholder="Votre téléphone" required>
+        <select name="service" required>
+            <option value="">Choisissez un service</option>
+            <option value="femmes">Coiffure femmes</option>
+            <option value="hommes">Coiffure hommes</option>
+            <option value="marley">Marley Twist</option>
+            <option value="locks">Locks</option>
+        </select>
+        <input type="datetime-local" name="date" id="dateInput" required>
+        <textarea name="message" placeholder="Message (optionnel)"></textarea>
+        <button type="submit">Envoyer le rendez-vous</button>
+    </form>
+</section>
+
+<section>
+    <h2>Notre Adresse</h2>
+    <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2704.582942320234!2d8.615179315485342!3d45.45586677910045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c7b16de10255%3A0x5d5a6dfb0d11f7a1!2sVia%20Giuseppe%20Luigi%20Passalacqua%2011%2C%2018110%20Novara%20NO%2C%20Italie!5e0!3m2!1sfr!2s!4v1708829445555!5m2!1sfr!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<footer>
+    <p>Adresse : Via Giuseppe Luigi Passalacqua 11, Novara, Italie</p>
+    <p>Email : audreynadia.39@gmail.com</p>
+    <p>Téléphone/WhatsApp : <a href="https://wa.me/393792641011" style="color:white;">+39 379 264 1011</a></p>
+</footer>
+
+<script>
+const dateInput = document.getElementById('dateInput');
+const today = new Date();
+today.setDate(today.getDate() + 2);
+const minDate = today.toISOString().slice(0,16);
+dateInput.min = minDate;
+
+document.getElementById('rendezvousForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value;
+    const service = form.service.value;
+    const date = form.date.value;
+    const phone = form.phone.value;
+    const message = form.message.value;
+    const whatsappMessage = `Bonjour Audrey, je souhaite prendre un rendez-vous.\nNom: ${name}\nService: ${service}\nDate: ${date}\nTéléphone: ${phone}\nMessage: ${message}`;
+    const whatsappURL = `https://wa.me/393792641011?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappURL, '_blank');
+});
+</script>
+
+</body>
+</html>
